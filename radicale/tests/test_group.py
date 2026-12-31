@@ -466,6 +466,7 @@ permissions: RrWw
         logging.info("\n*** GET from group collection as user1")
         self.get(path_static_group1 + "event1.ics", login="user1:user1pw")
 
+    @pytest.mark.skipif(pathutils.path_is_collision_free_case_sensitive(tempfile.mkdtemp()), reason="TEMP is case sensitive")
     def test_static_group_collection_discovery_by_user_group_custom_folder_lowcase(self) -> None:
         """static group collection discovery by user group (base64 encoded)."""
         self.configure({"auth": {"type": "htpasswd",
